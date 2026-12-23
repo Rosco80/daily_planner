@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ta-eis-heauton-v1';
+const CACHE_NAME = 'ta-eis-heauton-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

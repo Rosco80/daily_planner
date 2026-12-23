@@ -425,6 +425,13 @@
       }
     }
 
+    .dash-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
     .card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
@@ -796,6 +803,141 @@
       opacity: 0.82;
     }
 
+    /* Interactive I-XII Roman Numeral Strip */
+    .roman-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .roman-strip {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .roman-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.84rem;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .roman-pill.unlocked {
+      background: var(--bronze-soft);
+      border-color: var(--bronze);
+      color: var(--text);
+    }
+
+    .roman-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffaf5;
+      box-shadow: 0 2px 6px rgba(143, 45, 30, 0.25);
+    }
+
+    .roman-pill.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+      font-size: 0.78rem;
+    }
+
+    .roman-pill-sub {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .codex-home-body {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .codex-home-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .practice-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .checkin-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 34px;
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffaf5;
+    }
+
+    .enchiridion-box {
+      background: linear-gradient(135deg, #fbf6ea 0%, #f4ead6 100%);
+      border: 1px solid #d5c19b;
+      border-left: 4px solid var(--bronze);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .passage-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--bg-subtle);
+      margin-top: 6px;
+    }
+
     /* Calendar Grid */
     .cal-grid {
       display: grid;
@@ -1155,6 +1297,18 @@
         <div style="margin-bottom:14px;">
           <div class="progress-track"><div class="progress-fill" id="codexProgressBar" style="width:8%"></div></div>
         </div>
+        <div id="enchiridionSection"></div>
+        <div style="margin-bottom:8px;">
+          <strong style="font-size:0.86rem;color:var(--text-muted);display:block;margin-bottom:6px;">What’s blocking you right now?</strong>
+          <div class="chip-row" id="codexSituationChips" role="group" aria-label="Filter passages by situation">
+            <button type="button" class="filter-chip" data-sit="all" aria-pressed="true">All 12 Books</button>
+            <button type="button" class="filter-chip" data-sit="procrastinating" aria-pressed="false">Procrastinating</button>
+            <button type="button" class="filter-chip" data-sit="overwhelmed" aria-pressed="false">Overwhelmed</button>
+            <button type="button" class="filter-chip" data-sit="distracted" aria-pressed="false">Distracted</button>
+            <button type="button" class="filter-chip" data-sit="low-energy" aria-pressed="false">Low Energy</button>
+            <button type="button" class="filter-chip" data-sit="frustrated" aria-pressed="false">Frustrated</button>
+          </div>
+        </div>
         <div id="codexGrid" class="codex-grid"></div>
       </div>
     </section>
@@ -1327,6 +1481,14 @@
       </div>
 
       <div id="snap-nudge">
+        <div class="chip-row" id="snapSituationChips" role="group" aria-label="Filter Stoic nudge by feeling">
+          <button type="button" class="filter-chip" data-snapsit="all" aria-pressed="true">Any</button>
+          <button type="button" class="filter-chip" data-snapsit="procrastinating" aria-pressed="false">Procrastinating</button>
+          <button type="button" class="filter-chip" data-snapsit="overwhelmed" aria-pressed="false">Overwhelmed</button>
+          <button type="button" class="filter-chip" data-snapsit="distracted" aria-pressed="false">Distracted</button>
+          <button type="button" class="filter-chip" data-snapsit="low-energy" aria-pressed="false">Low Energy</button>
+          <button type="button" class="filter-chip" data-snapsit="frustrated" aria-pressed="false">Frustrated</button>
+        </div>
         <div class="stoic-quote-box" id="snapQuoteBox"></div>
         <div class="row-gap" style="margin-top:12px;">
           <button type="button" class="btn btn-bronze" id="anotherQuoteBtn">Another Passage</button>
@@ -1630,115 +1792,151 @@
       const GIST_FILENAME = 'ta-eis-heauton-data.json';
       const SCHEMA_VERSION = 1;
 
-      /* ---- 12 BOOKS OF MEDITATIONS (Marcus Aurelius, Koine Greek) ---- */
+      /* ---- 12 BOOKS OF MEDITATIONS (Marcus Aurelius, Koine Greek — 36 Curated Passages) ---- */
       const MEDITATIONS_BOOKS = [
         {
           book: 1, roman: 'I', pointsRequired: 0,
           theme: 'Debts, Gratitude & Character',
           greek: 'Εὐχαριστία (Eucharistia)',
-          greekMeaning: 'Mindful gratitude for the people and habits that shaped you',
-          passage: 'From Rusticus I received the impression that my character required improvement and discipline; and from him I learned not to be led astray into sophistic emulation, nor to write on speculative matters.',
-          ref: 'Meditations 1.7',
-          antiProcrastination: 'Begin by appreciating that your character is always a work in progress—discipline is built in ordinary choices.'
+          greekMeaning: 'Mindful gratitude for the teachers and habits that shaped you',
+          practice: 'Name one habit or person you are grateful for before touching your work list.',
+          passages: [
+            { id: '1.7', ref: 'Meditations 1.7', text: 'From Rusticus I received the impression that my character required improvement and discipline; and from him I learned not to be led astray into sophistic emulation.', nudge: 'Discipline is built in ordinary daily choices, not grand speeches.', tags: ['procrastinating', 'distracted'] },
+            { id: '1.15', ref: 'Meditations 1.15', text: 'From Maximus I learned self-government, and not to be led aside by anything; and cheerfulness in all circumstances, as well as in illness.', nudge: 'Keep a steady temper even when energy is low.', tags: ['low-energy', 'frustrated'] },
+            { id: '1.16', ref: 'Meditations 1.16', text: 'He showed endurance of labour, and a readiness to listen to those who had anything to propose for the common advantage, without haste or slackness.', nudge: 'Move with steady persistence—neither rushing nor stalling.', tags: ['overwhelmed', 'procrastinating'] }
+          ]
         },
         {
           book: 2, roman: 'II', pointsRequired: 3,
           theme: 'Urgency & Doing Your Work',
           greek: 'Προσοχή (Prosochē)',
           greekMeaning: 'Vigilant attention to the present moment and action',
-          passage: 'You could leave life right now. Let that determine what you do and say and think. Concentrate every minute like a Roman—like a man—on doing what’s in front of you with precise and genuine seriousness.',
-          ref: 'Meditations 2.5 & 2.11',
-          antiProcrastination: 'Stop treating time as infinite. Give your full attention to the single task sitting in front of you right now.'
+          practice: 'Close every unrelated tab and give 15 minutes of undivided attention to one task.',
+          passages: [
+            { id: '2.5', ref: 'Meditations 2.5', text: 'Concentrate every minute like a Roman—like a man—on doing what’s in front of you with precise and genuine seriousness, freeing yourself from all other distractions.', nudge: 'Give your full attention to the single task sitting right in front of you.', tags: ['distracted', 'procrastinating'] },
+            { id: '2.11', ref: 'Meditations 2.11', text: 'You could leave life right now. Let that determine what you do and say and think.', nudge: 'Stop treating time as infinite—start the meaningful work today.', tags: ['procrastinating'] },
+            { id: '2.1', ref: 'Meditations 2.1', text: 'Begin the morning by saying to yourself: I shall meet with the busybody, the ungrateful, the arrogant... None of them can injure me, nor can I be angry with my kinsman.', nudge: 'Expect friction in advance so surprises don’t derail your calm.', tags: ['frustrated', 'overwhelmed'] }
+          ]
         },
         {
           book: 3, roman: 'III', pointsRequired: 6,
           theme: 'Cutting Away the Unessential',
           greek: 'Πρᾶξις (Praxis)',
           greekMeaning: 'Deliberate, purposeful action',
-          passage: 'Do not waste the remainder of your life in thoughts about others, when you are not referring your thoughts to some object of common utility. Act as if each deed were your last, free from carelessness.',
-          ref: 'Meditations 3.4',
-          antiProcrastination: 'Half of overwhelm is mental noise. Strip away the side quests and do the one thing that actually matters.'
+          practice: 'Cross off or defer one unessential task today so your top priority can breathe.',
+          passages: [
+            { id: '3.4', ref: 'Meditations 3.4', text: 'Do not waste the remainder of your life in thoughts about others, when you are not referring your thoughts to some object of common utility.', nudge: 'Half of overwhelm is mental noise—strip away side quests.', tags: ['distracted', 'overwhelmed'] },
+            { id: '3.5', ref: 'Meditations 3.5', text: 'Do not labour unwillingly, nor without regard to the common interest, nor without due consideration, nor with distraction.', nudge: 'Commit cleanly to the block you chose instead of fighting it.', tags: ['procrastinating', 'low-energy'] },
+            { id: '3.10', ref: 'Meditations 3.10', text: 'Throw away everything else, and hold on to these few things only; remember that each of us lives only in this present moment, an indivisible point.', nudge: 'You only have to win this single hour, not the whole month.', tags: ['overwhelmed', 'distracted'] }
+          ]
         },
         {
           book: 4, roman: 'IV', pointsRequired: 10,
           theme: 'The Inner Citadel',
           greek: 'Ἡγεμονικόν (Hēgemonikon)',
           greekMeaning: 'The ruling center of the mind',
-          passage: 'Nowhere can a person find a quieter or more untroubled retreat than in their own soul. Give yourself this retreat continually, and renew yourself; let your principles be brief and fundamental.',
-          ref: 'Meditations 4.3',
-          antiProcrastination: 'When the day feels chaotic, retreat inward for thirty seconds, reset your ruling center, and step back out with calm order.'
+          practice: 'Take a 60-second pause before switching blocks to reset your mind cleanly.',
+          passages: [
+            { id: '4.3', ref: 'Meditations 4.3', text: 'Nowhere can a person find a quieter or more untroubled retreat than in their own soul. Give yourself this retreat continually, and renew yourself.', nudge: 'Retreat inward for 60 seconds, reset your ruling center, and return calm.', tags: ['overwhelmed', 'frustrated', 'low-energy'] },
+            { id: '4.24', ref: 'Meditations 4.24', text: '“Do few things,” says the philosopher, “if you would be tranquil.” Better still: do what is necessary, and do it as reason requires—that brings double satisfaction.', nudge: 'Fewer, better-chosen tasks beat a bloated to-do list every time.', tags: ['overwhelmed', 'procrastinating'] },
+            { id: '4.7', ref: 'Meditations 4.7', text: 'Take away your opinion, and then there is taken away the complaint, “I have been harmed.” Take away the complaint, and the harm is taken away.', nudge: 'Drop the story about how hard the task is and just look at the first step.', tags: ['frustrated', 'procrastinating'] }
+          ]
         },
         {
           book: 5, roman: 'V', pointsRequired: 15,
           theme: 'Rising at Dawn & Overcoming Sloth',
           greek: 'Ἔργον (Ergon)',
           greekMeaning: 'Your proper work and calling',
-          passage: 'At dawn, when you have trouble getting out of bed, tell yourself: “I have to go to work—as a human being. What do I have to complain of, if I’m going to do what I was born for?”',
-          ref: 'Meditations 5.1',
-          antiProcrastination: 'Resistance at the start is normal—even an emperor argued with his blanket. Don’t debate the task; begin the first two minutes.'
+          practice: 'Start your hardest block within 2 minutes of opening it—zero negotiation.',
+          passages: [
+            { id: '5.1', ref: 'Meditations 5.1', text: 'At dawn, when you have trouble getting out of bed, tell yourself: “I have to go to work—as a human being. What do I have to complain of, if I’m going to do what I was born for?”', nudge: 'Even an emperor argued with his blanket. Don’t debate—begin the first two minutes.', tags: ['procrastinating', 'low-energy'] },
+            { id: '5.9', ref: 'Meditations 5.9', text: 'Do not return to philosophy as a task-master, but as those who have sore eyes apply a little sponge and egg—a relief, not a burden.', nudge: 'Your planner and habits are tools to lighten your day, not punish you.', tags: ['low-energy', 'frustrated'] },
+            { id: '5.20', ref: 'Meditations 5.20', text: 'Our actions may be impeded, but there can be no impeding our intentions or dispositions. The impediment to action advances action. What stands in the way becomes the way.', nudge: 'Turn today’s interruption into the exact reason you sharpen your priorities.', tags: ['frustrated', 'overwhelmed'] }
+          ]
         },
         {
           book: 6, roman: 'VI', pointsRequired: 21,
           theme: 'Turning Obstacles into Fuel',
           greek: 'Ὑπεξαίρεσις (Hypexairesis)',
-          greekMeaning: 'Acting with reserve clause—adapting to what comes',
-          passage: 'The impediment to action advances action. What stands in the way becomes the way. If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it.',
-          ref: 'Meditations 5.20 & 6.2',
-          antiProcrastination: 'When your schedule breaks, don’t abandon the day. Use the interruption to sharpen your priorities and keep moving.'
+          greekMeaning: 'Acting with reserve—adapting calmly to what arrives',
+          practice: 'When a surprise hits today, use Rescue My Day instead of abandoning the schedule.',
+          passages: [
+            { id: '6.2', ref: 'Meditations 6.2', text: 'Let it make no difference to you whether you are cold or warm, drowsy or well-rested, criticized or praised, if you are doing your duty.', nudge: 'You don’t need perfect mood or energy to take one solid step.', tags: ['low-energy', 'procrastinating'] },
+            { id: '6.11', ref: 'Meditations 6.11', text: 'When jarred unavoidably by circumstances, revert at once to yourself, and do not lose the rhythm more than you can help.', nudge: 'Getting knocked off track is normal—returning calmly is the skill.', tags: ['frustrated', 'overwhelmed'] },
+            { id: '6.30', ref: 'Meditations 6.30', text: 'Keep yourself simple, good, pure, serious, free from affectation, a friend of justice, strenuous in all proper acts.', nudge: 'Strip away perfectionism and act simply and directly.', tags: ['procrastinating', 'distracted'] }
+          ]
         },
         {
           book: 7, roman: 'VII', pointsRequired: 28,
           theme: 'Steady Endurance & Renewal',
           greek: 'Καρτερία (Karteria)',
           greekMeaning: 'Steadfast endurance under strain',
-          passage: 'Do not be ashamed to be helped; for it is your business to do your duty like a soldier in the assault on a town. How then, if being lame you cannot mount up on the battlements alone, but with the help of another it is possible?',
-          ref: 'Meditations 7.7',
-          antiProcrastination: 'Break heavy tasks into smaller steps and lean on structure. Endurance isn’t brute force; it’s refusing to quit.'
+          practice: 'Break one intimidating task into a 15-minute “First Step” and complete only that.',
+          passages: [
+            { id: '7.7', ref: 'Meditations 7.7', text: 'Do not be ashamed to be helped; for it is your business to do your duty like a soldier in the assault on a town.', nudge: 'Lean on structure, timers, and smaller steps—endurance isn’t brute force.', tags: ['overwhelmed', 'low-energy'] },
+            { id: '7.29', ref: 'Meditations 7.29', text: 'Wipe out imagination. Stop pulling the strings of impulse. Confine yourself to the present.', nudge: 'Anchor back to the single physical step in front of you right now.', tags: ['distracted', 'overwhelmed'] },
+            { id: '7.58', ref: 'Meditations 7.58', text: 'Upon every event, keep before your eyes those to whom the same things happened, and how they were vexed and complained—and now where are they? Nowhere.', nudge: 'Today’s annoyance will barely register next month. Keep your poise.', tags: ['frustrated'] }
+          ]
         },
         {
           book: 8, roman: 'VIII', pointsRequired: 36,
           theme: 'One Action at a Time',
           greek: 'Ἀπάθεια (Apatheia)',
           greekMeaning: 'Freedom from destructive emotional turmoil',
-          passage: 'Do not disturb yourself by picturing your whole life at once. Do not try to think of all the various troubles that may happen, but ask yourself about the present: “What is there in this that is unbearable?”',
-          ref: 'Meditations 8.36',
-          antiProcrastination: 'You don’t have to finish the whole week today. You only have to endure and complete this one block.'
+          practice: 'Look only at your current time block and ignore the rest of the week until it’s done.',
+          passages: [
+            { id: '8.36', ref: 'Meditations 8.36', text: 'Do not disturb yourself by picturing your whole life at once. Ask yourself about the present: “What is there in this that is unbearable?”', nudge: 'You don’t have to finish the whole week today—only this one block.', tags: ['overwhelmed', 'low-energy'] },
+            { id: '8.32', ref: 'Meditations 8.32', text: 'You must build up your life action by action, and be content if each one achieves its goal as far as possible—and no one can keep you from this.', nudge: 'Stack one completed small action on another; momentum follows motion.', tags: ['procrastinating'] },
+            { id: '8.47', ref: 'Meditations 8.47', text: 'If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it; and this you have the power to revoke at any moment.', nudge: 'Re-read the problem calmly without drama before deciding your next move.', tags: ['frustrated', 'overwhelmed'] }
+          ]
         },
         {
           book: 9, roman: 'IX', pointsRequired: 45,
           theme: 'Action Over Endless Debate',
           greek: 'Ὁρμή (Hormē)',
           greekMeaning: 'Directed impulse toward right action',
-          passage: 'Wipe out imagination. Check desire. Extinguish appetite. Keep the ruling faculty in its own power. Today I escaped from anxiety—or no, I discarded it, because it was within me.',
-          ref: 'Meditations 9.7 & 9.13',
-          antiProcrastination: 'Overthinking feeds procrastination. Put down the debate and let a small concrete action settle your mind.'
+          practice: 'Replace 5 minutes of overthinking with 5 minutes of rough, imperfect progress.',
+          passages: [
+            { id: '9.7', ref: 'Meditations 9.7', text: 'Wipe out imagination. Check desire. Extinguish appetite. Keep the ruling faculty in its own power.', nudge: 'Put down the endless internal debate and let a concrete step quiet your mind.', tags: ['distracted', 'procrastinating'] },
+            { id: '9.13', ref: 'Meditations 9.13', text: 'Today I escaped from anxiety—or no, I discarded it, because it was within me, in my own perceptions, not outside.', nudge: 'You can set down overwhelm right now and pick up one clear action.', tags: ['overwhelmed', 'frustrated'] },
+            { id: '9.29', ref: 'Meditations 9.29', text: 'Do not hope for Plato’s Republic, but be content with even the smallest step forward, and consider the outcome of even that to be no small thing.', nudge: 'A tiny honest step today beats a flawless plan you never start.', tags: ['procrastinating', 'low-energy'] }
+          ]
         },
         {
           book: 10, roman: 'X', pointsRequired: 55,
           theme: 'Stop Talking About Good, Be It',
           greek: 'Ἀρετή (Aretē)',
           greekMeaning: 'Excellence of character in daily deeds',
-          passage: 'Waste no more time arguing about what a good person should be. Be one.',
-          ref: 'Meditations 10.16',
-          antiProcrastination: 'Planning is only useful when it leads to motion. Close the loop on one small promise to yourself right now.'
+          practice: 'Close the loop on one small promise you made to yourself before the day ends.',
+          passages: [
+            { id: '10.16', ref: 'Meditations 10.16', text: 'Waste no more time arguing about what a good person should be. Be one.', nudge: 'Planning only matters when it turns into motion. Take one clean action now.', tags: ['procrastinating'] },
+            { id: '10.12', ref: 'Meditations 10.12', text: 'What need of suspicion, when it is in your power to inquire what ought to be done? If you see your way, walk in it calmly and without turning back.', nudge: 'Once you know the right priority, walk straight into it without second-guessing.', tags: ['distracted', 'procrastinating'] },
+            { id: '10.25', ref: 'Meditations 10.25', text: 'He who flees from his master is a runaway; but the law is master, and he who breaks it is a runaway. So too is he who gives way to grief, anger, or fear.', nudge: 'Notice frustration without letting it grab the steering wheel.', tags: ['frustrated'] }
+          ]
         },
         {
           book: 11, roman: 'XI', pointsRequired: 66,
           theme: 'Composure & Returning to Rhythm',
           greek: 'Εὔροια (Euroia)',
           greekMeaning: 'A smooth, well-flowing life',
-          passage: 'When jarred unavoidably by circumstances, revert at once to yourself, and do not lose the rhythm more than you can help. You will have a better grasp of harmony if you keep going back to it.',
-          ref: 'Meditations 6.11 & 11.18',
-          antiProcrastination: 'Missing a day doesn’t ruin your rhythm—returning calmly to it is the whole practice.'
+          practice: 'If you missed yesterday, use Fresh Start without guilt and complete one habit today.',
+          passages: [
+            { id: '11.18', ref: 'Meditations 11.18', text: 'How much more grievous are the consequences of anger and vexation than the acts themselves which excite them.', nudge: 'Beating yourself up for slipping costs more energy than simply restarting.', tags: ['frustrated', 'low-energy'] },
+            { id: '11.21', ref: 'Meditations 11.21', text: 'He who does not have one and always the same object in life cannot be one and the same all through his life.', nudge: 'Tie today’s blocks back to your goals so your effort feels purposeful.', tags: ['distracted', 'overwhelmed'] },
+            { id: '11.37', ref: 'Meditations 11.37', text: 'We must find the art of assent, and keep our attention fixed on our impulses, that they be subject to reserve, aimed at the common good, and proportionate.', nudge: 'Match your effort to your real energy today—steady and proportionate.', tags: ['low-energy', 'overwhelmed'] }
+          ]
         },
         {
           book: 12, roman: 'XII', pointsRequired: 78,
           theme: 'Clarity & Finishing Well',
           greek: 'Ἀταραξία (Ataraxia)',
           greekMeaning: 'Unshakable tranquility born of self-mastery',
-          passage: 'If it is not right, do not do it; if it is not true, do not say it. Let your effort be under your own control, and treat each completed day as a whole life in miniature.',
-          ref: 'Meditations 12.17',
-          antiProcrastination: 'End each evening cleanly: acknowledge what you did, set tomorrow’s first block, and rest without regret.'
+          practice: 'Spend 2 minutes tonight on your Evening Audit and set tomorrow’s first time block.',
+          passages: [
+            { id: '12.17', ref: 'Meditations 12.17', text: 'If it is not right, do not do it; if it is not true, do not say it. Let your effort be under your own control.', nudge: 'Keep your standard simple: honest work within your control.', tags: ['distracted', 'procrastinating'] },
+            { id: '12.22', ref: 'Meditations 12.22', text: 'Remember that all is opinion, and opinion is in your power. Take away then, when you choose, your opinion, and like a mariner who has doubled the promontory, you will find calm.', nudge: 'End the day cleanly—drop lingering stress and enter calm water.', tags: ['frustrated', 'overwhelmed'] },
+            { id: '12.36', ref: 'Meditations 12.36', text: 'Depart then satisfied, since he also who releases you is satisfied.', nudge: 'Acknowledge what you finished today, prep tomorrow lightly, and rest without regret.', tags: ['low-energy', 'overwhelmed'] }
+          ]
         }
       ];
 
@@ -1823,6 +2021,9 @@
             { id: 'act_5', title: 'Step away from screens for a quiet 5-minute walk', mins: 5, energy: 'low', category: 'rest' }
           ],
           codexNotes: {},
+          pinnedPassages: [],
+          codexPracticeLog: {},
+          stoicCheckins: {},
           customSections: [],
           disciplinePoints: 0,
           updatedAt: ''
@@ -1928,6 +2129,11 @@
       let pendingRescueProposal = null;
       let pendingImportData = null;
       let currentSnapQuoteIdx = 0;
+      let snapSituationFilter = 'all';
+      let codexSituationFilter = 'all';
+      let selectedHomeBook = null; // null = latest unlocked book
+      let homePassageIdx = 0;
+      let checkinMode = new Date().getHours() >= 17 ? 'evening' : 'morning';
       let resetTimerInterval = null;
       let resetTimerSeconds = 60;
 
@@ -1964,6 +2170,9 @@
           goals: Array.isArray(raw.goals) ? raw.goals : [],
           activities: Array.isArray(raw.activities) && raw.activities.length ? raw.activities : base.activities,
           codexNotes: raw.codexNotes && typeof raw.codexNotes === 'object' ? raw.codexNotes : {},
+          pinnedPassages: Array.isArray(raw.pinnedPassages) ? raw.pinnedPassages : [],
+          codexPracticeLog: raw.codexPracticeLog && typeof raw.codexPracticeLog === 'object' ? raw.codexPracticeLog : {},
+          stoicCheckins: raw.stoicCheckins && typeof raw.stoicCheckins === 'object' ? raw.stoicCheckins : {},
           customSections: Array.isArray(raw.customSections) ? raw.customSections : [],
           disciplinePoints: typeof raw.disciplinePoints === 'number' ? raw.disciplinePoints : 0,
           updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : ''
@@ -2215,8 +2424,39 @@
       /* ---- DISCIPLINE POINTS & CODEX UNLOCK ---- */
       function awardPoint(delta) {
         const s = getState();
+        const beforeUnlocked = getUnlockedBooksCount();
         s.disciplinePoints = Math.max(0, (s.disciplinePoints || 0) + delta);
+        const afterUnlocked = getUnlockedBooksCount();
         saveRealState();
+        if (afterUnlocked > beforeUnlocked) {
+          const nb = MEDITATIONS_BOOKS[afterUnlocked - 1];
+          selectedHomeBook = nb.book;
+          homePassageIdx = 0;
+          showToast('🏛️ Book ' + nb.roman + ' Unlocked: ' + nb.theme + '!');
+        }
+      }
+
+      function togglePinPassage(passageId) {
+        const s = getState();
+        s.pinnedPassages = s.pinnedPassages || [];
+        const idx = s.pinnedPassages.indexOf(passageId);
+        if (idx >= 0) {
+          s.pinnedPassages.splice(idx, 1);
+          showToast('Removed from My Enchiridion');
+        } else {
+          s.pinnedPassages.push(passageId);
+          showToast('★ Pinned to My Enchiridion');
+        }
+        saveRealState();
+        renderAll();
+      }
+
+      function findPassageById(pid) {
+        for (const b of MEDITATIONS_BOOKS) {
+          const p = b.passages.find(x => x.id === pid);
+          if (p) return { book: b, passage: p };
+        }
+        return null;
       }
 
       function getUnlockedBooksCount() {
@@ -2349,16 +2589,44 @@
         const grid = document.getElementById('dashboardGrid');
         grid.innerHTML = '';
 
+        const leftCol = document.createElement('div');
+        leftCol.className = 'dash-col';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'dash-col';
+
+        let codexWidget = null;
+        let upperIndex = 0;
+
         s.settings.widgets.forEach(w => {
           if (!w.visible) return;
-          if (w.id === 'blocks') grid.appendChild(buildBlocksWidget());
-          else if (w.id === 'habits') grid.appendChild(buildHabitsWidget());
-          else if (w.id === 'codex') grid.appendChild(buildCodexWidget());
+          if (w.id === 'codex') {
+            codexWidget = buildCodexWidget();
+            codexWidget.classList.add('card-wide');
+            return;
+          }
+          let el = null;
+          if (w.id === 'blocks') el = buildBlocksWidget();
+          else if (w.id === 'habits') el = buildHabitsWidget();
           else if (w.id.startsWith('custom_')) {
             const sec = s.customSections.find(c => c.id === w.id);
-            if (sec) grid.appendChild(buildCustomSectionWidget(sec));
+            if (sec) el = buildCustomSectionWidget(sec);
+          }
+          if (!el) return;
+          if (w.id === 'blocks') {
+            leftCol.appendChild(el);
+          } else if (w.id === 'habits') {
+            rightCol.appendChild(el);
+          } else {
+            // Balance custom sections cleanly under the two columns with zero vertical gaps
+            if (upperIndex % 2 === 0) leftCol.appendChild(el);
+            else rightCol.appendChild(el);
+            upperIndex++;
           }
         });
+
+        if (leftCol.children.length > 0) grid.appendChild(leftCol);
+        if (rightCol.children.length > 0) grid.appendChild(rightCol);
+        if (codexWidget) grid.appendChild(codexWidget);
       }
 
       function buildBlocksWidget() {
@@ -2806,32 +3074,137 @@
       /* ---- MEDITATIONS HOME WIDGET ---- */
       function buildCodexWidget() {
         const s = getState();
+        const today = todayISO();
         const unlockedCount = getUnlockedBooksCount();
-        const latestBook = MEDITATIONS_BOOKS[unlockedCount - 1];
+        if (!selectedHomeBook || selectedHomeBook > unlockedCount) {
+          selectedHomeBook = unlockedCount;
+        }
+        const activeBook = MEDITATIONS_BOOKS[selectedHomeBook - 1] || MEDITATIONS_BOOKS[0];
+        const passage = activeBook.passages[homePassageIdx % activeBook.passages.length];
         const nextM = getNextBookMilestone();
         const pct = Math.min(100, Math.round((unlockedCount / 12) * 100));
+        const isPinned = (s.pinnedPassages || []).includes(passage.id);
+        const practiceKey = today + '_b' + activeBook.book;
+        const practicedToday = !!(s.codexPracticeLog && s.codexPracticeLog[practiceKey]);
+        const todayCheckin = (s.stoicCheckins && s.stoicCheckins[today]) || { morning: '', evening: '' };
+
+        const stripHtml = MEDITATIONS_BOOKS.map(b => {
+          const isUnl = b.book <= unlockedCount;
+          const isAct = b.book === activeBook.book;
+          return '<button type="button" class="roman-pill ' + (isAct ? 'active' : isUnl ? 'unlocked' : 'locked') +
+            '" data-pickbook="' + b.book + '" ' + (isUnl ? '' : 'disabled') +
+            ' title="Book ' + b.roman + ': ' + escapeHtml(b.theme) + (isUnl ? ' (Unlocked)' : ' (Unlocks at ' + b.pointsRequired + ' pts)') + '">' +
+            '<span>' + b.roman + '</span>' +
+            '<span class="roman-pill-sub">' + (isUnl ? '✓' : '🔒' + b.pointsRequired) + '</span>' +
+            '</button>';
+        }).join('');
+
+        const promptLabel = checkinMode === 'morning'
+          ? 'Morning Premeditatio: What friction might show up today, and how will I meet it calmly?'
+          : 'Evening Audit: What did I handle well today, and what will I tighten tomorrow?';
+        const checkinVal = checkinMode === 'morning' ? (todayCheckin.morning || '') : (todayCheckin.evening || '');
 
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'card card-wide';
         card.innerHTML =
           '<div class="card-header">' +
             '<div>' +
-              '<h2 class="card-title">Meditations Codex · Book ' + latestBook.roman + ' of XII</h2>' +
+              '<h2 class="card-title">Meditations Codex · Book ' + activeBook.roman + ' — ' + escapeHtml(activeBook.theme) + '</h2>' +
               '<p class="card-subtitle">' + (s.disciplinePoints || 0) + ' discipline points · ' +
                 (nextM ? (nextM.pointsRequired - (s.disciplinePoints || 0)) + ' pts to unlock Book ' + nextM.roman : 'All 12 Books unlocked!') +
               '</p>' +
             '</div>' +
-            '<button type="button" class="btn btn-xs btn-bronze" id="openCodexFromHomeBtn">Open 12 Books</button>' +
+            '<button type="button" class="btn btn-sm btn-bronze" id="openCodexFromHomeBtn">Open 12 Books</button>' +
           '</div>' +
-          '<div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-          '<div class="stoic-quote-box">' +
-            '<div class="greek-term">' + escapeHtml(latestBook.greek) + '</div>' +
-            '<div class="muted" style="font-size:0.8rem;">' + escapeHtml(latestBook.greekMeaning) + '</div>' +
-            '<p class="stoic-quote-text">“' + escapeHtml(latestBook.passage) + '”</p>' +
-            '<div class="muted">— Marcus Aurelius, ' + escapeHtml(latestBook.ref) + '</div>' +
+          '<div class="roman-strip" role="group" aria-label="Select unlocked Book of Meditations">' + stripHtml + '</div>' +
+          '<div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="codex-home-body">' +
+            '<div>' +
+              '<div class="stoic-quote-box">' +
+                '<div class="row-between">' +
+                  '<div>' +
+                    '<div class="greek-term">' + escapeHtml(activeBook.greek) + '</div>' +
+                    '<div class="muted" style="font-size:0.8rem;">' + escapeHtml(activeBook.greekMeaning) + '</div>' +
+                  '</div>' +
+                  '<div class="row-gap">' +
+                    '<button type="button" class="btn btn-xs" id="homeNextPassageBtn">Next (' + ((homePassageIdx % activeBook.passages.length) + 1) + '/' + activeBook.passages.length + ')</button>' +
+                    '<button type="button" class="btn btn-xs ' + (isPinned ? 'btn-bronze' : '') + '" id="homePinPassageBtn" aria-label="Pin passage to My Enchiridion">' + (isPinned ? '★ Pinned' : '☆ Pin') + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="stoic-quote-text">“' + escapeHtml(passage.text) + '”</p>' +
+                '<div class="muted">— Marcus Aurelius, ' + escapeHtml(passage.ref) + ' · <em>' + escapeHtml(passage.nudge) + '</em></div>' +
+              '</div>' +
+              '<div class="practice-box">' +
+                '<div style="flex:1;min-width:200px;">' +
+                  '<strong style="font-size:0.84rem;color:var(--accent);">Practice Today (Book ' + activeBook.roman + '):</strong> ' +
+                  '<span style="font-size:0.88rem;">' + escapeHtml(activeBook.practice) + '</span>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm ' + (practicedToday ? 'btn-olive' : 'btn-primary') + '" id="homePracticeBtn">' +
+                  (practicedToday ? '✓ Practiced Today' : 'Practiced Today (+2 pts)') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="checkin-box">' +
+              '<div class="row-between">' +
+                '<strong style="font-size:0.9rem;">Daily Stoic Check-In</strong>' +
+                '<div class="day-tabs" role="tablist">' +
+                  '<button type="button" class="day-tab" data-chkmode="morning" aria-selected="' + (checkinMode === 'morning') + '">Morning</button>' +
+                  '<button type="button" class="day-tab" data-chkmode="evening" aria-selected="' + (checkinMode === 'evening') + '">Evening</button>' +
+                '</div>' +
+              '</div>' +
+              '<label for="homeStoicCheckin" class="muted" style="font-size:0.82rem;">' + escapeHtml(promptLabel) + '</label>' +
+              '<textarea id="homeStoicCheckin" class="textarea" style="min-height:84px;font-size:0.9rem;" placeholder="Write one honest sentence...">' + escapeHtml(checkinVal) + '</textarea>' +
+              '<div class="row-between">' +
+                '<span class="muted" style="font-size:0.78rem;">Saved automatically for ' + escapeHtml(today) + '</span>' +
+                '<button type="button" class="btn btn-xs btn-bronze" id="saveCheckinBtn">Save Note</button>' +
+              '</div>' +
+            '</div>' +
           '</div>';
 
         card.querySelector('#openCodexFromHomeBtn').addEventListener('click', () => switchNav('codex'));
+        card.querySelectorAll('.roman-pill[data-pickbook]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedHomeBook = Number(btn.dataset.pickbook);
+            homePassageIdx = 0;
+            renderHome();
+          });
+        });
+        card.querySelector('#homeNextPassageBtn').addEventListener('click', () => {
+          homePassageIdx = (homePassageIdx + 1) % activeBook.passages.length;
+          renderHome();
+        });
+        card.querySelector('#homePinPassageBtn').addEventListener('click', () => togglePinPassage(passage.id));
+        card.querySelector('#homePracticeBtn').addEventListener('click', () => {
+          s.codexPracticeLog = s.codexPracticeLog || {};
+          if (s.codexPracticeLog[practiceKey]) {
+            delete s.codexPracticeLog[practiceKey];
+            awardPoint(-2);
+          } else {
+            s.codexPracticeLog[practiceKey] = true;
+            awardPoint(2);
+            showToast('Stoic practice logged (+2 discipline points)');
+          }
+          renderAll();
+        });
+        card.querySelectorAll('[data-chkmode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            checkinMode = btn.dataset.chkmode;
+            renderHome();
+          });
+        });
+        const saveCheckin = () => {
+          const val = card.querySelector('#homeStoicCheckin').value;
+          s.stoicCheckins = s.stoicCheckins || {};
+          s.stoicCheckins[today] = s.stoicCheckins[today] || { morning: '', evening: '' };
+          s.stoicCheckins[today][checkinMode] = val;
+          saveRealState();
+        };
+        card.querySelector('#homeStoicCheckin').addEventListener('change', saveCheckin);
+        card.querySelector('#saveCheckinBtn').addEventListener('click', () => {
+          saveCheckin();
+          showToast('Daily Stoic check-in saved.');
+        });
+
         return card;
       }
 
@@ -2996,9 +3369,10 @@
         }
       }
 
-      /* ---- CODEX VIEW (12 BOOKS) ---- */
+      /* ---- CODEX VIEW (12 BOOKS + MY ENCHIRIDION + SITUATION FILTER) ---- */
       function renderCodex() {
         const s = getState();
+        const today = todayISO();
         const unlocked = getUnlockedBooksCount();
         const studyAll = document.getElementById('codexStudyAllToggle').checked;
         const pct = Math.min(100, Math.round((unlocked / 12) * 100));
@@ -3006,8 +3380,74 @@
         document.getElementById('codexProgressLabel').textContent =
           'Unlocked ' + unlocked + ' of 12 Books (' + (s.disciplinePoints || 0) + ' discipline points earned).';
 
+        document.querySelectorAll('#codexSituationChips .filter-chip').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.sit === codexSituationFilter ? 'true' : 'false');
+        });
+
+        // Render My Enchiridion (Pinned Passages)
+        const enchEl = document.getElementById('enchiridionSection');
+        const pinnedIds = s.pinnedPassages || [];
+        if (pinnedIds.length > 0) {
+          let eHtml = '<div class="enchiridion-box"><div class="row-between" style="margin-bottom:8px;"><strong>★ My Enchiridion — Pinned Passages (' + pinnedIds.length + ')</strong><span class="muted">Your personal Stoic handbook</span></div>';
+          pinnedIds.forEach(pid => {
+            const found = findPassageById(pid);
+            if (!found) return;
+            eHtml +=
+              '<div class="passage-item" style="background:#fffdf8;">' +
+                '<div class="row-between">' +
+                  '<span class="greek-term" style="font-size:0.84rem;">Book ' + found.book.roman + ' · ' + escapeHtml(found.passage.ref) + '</span>' +
+                  '<button type="button" class="btn btn-xs unpin-ench-btn" data-pid="' + escapeHtml(pid) + '">Unpin</button>' +
+                '</div>' +
+                '<p class="stoic-quote-text" style="font-size:0.92rem;margin:4px 0;">“' + escapeHtml(found.passage.text) + '”</p>' +
+                '<div class="muted" style="font-size:0.8rem;">' + escapeHtml(found.passage.nudge) + '</div>' +
+              '</div>';
+          });
+          eHtml += '</div>';
+          enchEl.innerHTML = eHtml;
+          enchEl.querySelectorAll('.unpin-ench-btn').forEach(btn => {
+            btn.addEventListener('click', () => togglePinPassage(btn.dataset.pid));
+          });
+        } else {
+          enchEl.innerHTML = '';
+        }
+
         const grid = document.getElementById('codexGrid');
         grid.innerHTML = '';
+
+        // Situation-filtered view vs full 12 Books grid
+        if (codexSituationFilter !== 'all') {
+          const matches = [];
+          MEDITATIONS_BOOKS.forEach(b => {
+            if (b.book > unlocked && !studyAll) return;
+            b.passages.forEach(p => {
+              if ((p.tags || []).includes(codexSituationFilter)) {
+                matches.push({ book: b, passage: p, isUnlocked: b.book <= unlocked });
+              }
+            });
+          });
+          if (matches.length === 0) {
+            grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No unlocked passages match this filter yet. Toggle <strong>Study All Books</strong> above or keep earning points to unlock more Books.</div>';
+            return;
+          }
+          matches.forEach(m => {
+            const isPinned = pinnedIds.includes(m.passage.id);
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.innerHTML =
+              '<div class="row-between">' +
+                '<strong>Book ' + m.book.roman + ' · ' + escapeHtml(m.passage.ref) + '</strong>' +
+                '<button type="button" class="btn btn-xs ' + (isPinned ? 'btn-bronze' : '') + ' codex-pin-btn" data-pid="' + escapeHtml(m.passage.id) + '">' + (isPinned ? '★ Pinned' : '☆ Pin') + '</button>' +
+              '</div>' +
+              '<div class="greek-term">' + escapeHtml(m.book.greek) + '</div>' +
+              '<p class="stoic-quote-text" style="font-size:0.94rem;">“' + escapeHtml(m.passage.text) + '”</p>' +
+              '<div class="muted" style="font-size:0.82rem;"><strong>Apply now:</strong> ' + escapeHtml(m.passage.nudge) + '</div>';
+            grid.appendChild(card);
+          });
+          grid.querySelectorAll('.codex-pin-btn').forEach(btn => {
+            btn.addEventListener('click', () => togglePinPassage(btn.dataset.pid));
+          });
+          return;
+        }
 
         MEDITATIONS_BOOKS.forEach(b => {
           const isUnlocked = b.book <= unlocked;
@@ -3018,9 +3458,23 @@
           if (!showContent) {
             card.innerHTML =
               '<div class="row-between"><strong>Book ' + b.roman + ' — ' + escapeHtml(b.theme) + '</strong><span class="badge" style="background:var(--bg-elevated);">🔒 ' + b.pointsRequired + ' pts</span></div>' +
-              '<p class="muted" style="margin:0;">Keep ticking habits and finishing blocks to unlock this book’s Koine Greek teaching and anti-procrastination note.</p>';
+              '<p class="muted" style="margin:0;">Earn ' + Math.max(0, b.pointsRequired - (s.disciplinePoints || 0)) + ' more discipline points to unlock 3 teachings, Koine Greek notes, and the daily practice for Book ' + b.roman + '.</p>';
           } else {
             const savedNote = (s.codexNotes && s.codexNotes[b.book]) || '';
+            const practiceKey = today + '_b' + b.book;
+            const practiced = !!(s.codexPracticeLog && s.codexPracticeLog[practiceKey]);
+            const passagesHtml = b.passages.map(p => {
+              const isPin = pinnedIds.includes(p.id);
+              return '<div class="passage-item">' +
+                '<div class="row-between">' +
+                  '<span class="muted" style="font-size:0.76rem;font-weight:700;">' + escapeHtml(p.ref) + '</span>' +
+                  '<button type="button" class="btn btn-xs ' + (isPin ? 'btn-bronze' : '') + ' codex-pin-btn" data-pid="' + escapeHtml(p.id) + '">' + (isPin ? '★' : '☆') + '</button>' +
+                '</div>' +
+                '<p class="stoic-quote-text" style="font-size:0.9rem;margin:4px 0;">“' + escapeHtml(p.text) + '”</p>' +
+                '<div class="muted" style="font-size:0.78rem;">' + escapeHtml(p.nudge) + '</div>' +
+              '</div>';
+            }).join('');
+
             card.innerHTML =
               '<div class="row-between">' +
                 '<strong>Book ' + b.roman + ' — ' + escapeHtml(b.theme) + '</strong>' +
@@ -3028,13 +3482,34 @@
               '</div>' +
               '<div class="greek-term">' + escapeHtml(b.greek) + '</div>' +
               '<div class="muted" style="font-size:0.8rem;">' + escapeHtml(b.greekMeaning) + '</div>' +
-              '<p class="stoic-quote-text" style="font-size:0.94rem;">“' + escapeHtml(b.passage) + '”</p>' +
-              '<div class="muted" style="font-size:0.8rem;"><strong>Countering procrastination:</strong> ' + escapeHtml(b.antiProcrastination) + '</div>' +
-              '<textarea class="textarea codex-note" data-book="' + b.book + '" placeholder="Your personal reflection on Book ' + b.roman + '..." style="min-height:60px;font-size:0.86rem;">' + escapeHtml(savedNote) + '</textarea>';
+              passagesHtml +
+              '<div class="practice-box" style="margin-top:6px;">' +
+                '<div style="font-size:0.82rem;"><strong>Practice:</strong> ' + escapeHtml(b.practice) + '</div>' +
+                (isUnlocked ? '<button type="button" class="btn btn-xs ' + (practiced ? 'btn-olive' : 'btn-primary') + ' codex-prac-btn" data-book="' + b.book + '">' + (practiced ? '✓ Done Today' : 'Practiced (+2)') + '</button>' : '') +
+              '</div>' +
+              '<textarea class="textarea codex-note" data-book="' + b.book + '" placeholder="Your personal reflection on Book ' + b.roman + '..." style="min-height:56px;font-size:0.84rem;">' + escapeHtml(savedNote) + '</textarea>';
           }
           grid.appendChild(card);
         });
 
+        grid.querySelectorAll('.codex-pin-btn').forEach(btn => {
+          btn.addEventListener('click', () => togglePinPassage(btn.dataset.pid));
+        });
+        grid.querySelectorAll('.codex-prac-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pk = today + '_b' + btn.dataset.book;
+            s.codexPracticeLog = s.codexPracticeLog || {};
+            if (s.codexPracticeLog[pk]) {
+              delete s.codexPracticeLog[pk];
+              awardPoint(-2);
+            } else {
+              s.codexPracticeLog[pk] = true;
+              awardPoint(2);
+              showToast('Stoic practice logged (+2 discipline points)');
+            }
+            renderAll();
+          });
+        });
         grid.querySelectorAll('.codex-note').forEach(ta => {
           ta.addEventListener('change', () => {
             s.codexNotes = s.codexNotes || {};
@@ -3246,14 +3721,41 @@
 
       /* ---- SNAP OUT OF IT LOGIC ---- */
       function renderSnapQuote() {
+        const s = getState();
         const unlocked = getUnlockedBooksCount();
-        const pool = MEDITATIONS_BOOKS.slice(0, Math.max(3, unlocked));
-        const b = pool[currentSnapQuoteIdx % pool.length];
-        document.getElementById('snapQuoteBox').innerHTML =
-          '<div class="greek-term">Book ' + b.roman + ' · ' + escapeHtml(b.greek) + '</div>' +
-          '<p class="stoic-quote-text">“' + escapeHtml(b.passage) + '”</p>' +
-          '<div class="muted" style="margin-bottom:6px;">— Marcus Aurelius, ' + escapeHtml(b.ref) + '</div>' +
-          '<div style="font-size:0.9rem;"><strong>Action nudge:</strong> ' + escapeHtml(b.antiProcrastination) + '</div>';
+        document.querySelectorAll('#snapSituationChips .filter-chip').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.snapsit === snapSituationFilter ? 'true' : 'false');
+        });
+        const pool = [];
+        MEDITATIONS_BOOKS.slice(0, Math.max(3, unlocked)).forEach(b => {
+          b.passages.forEach(p => {
+            if (snapSituationFilter === 'all' || (p.tags || []).includes(snapSituationFilter)) {
+              pool.push({ book: b, passage: p });
+            }
+          });
+        });
+        if (pool.length === 0) {
+          MEDITATIONS_BOOKS.forEach(b => {
+            b.passages.forEach(p => {
+              if ((p.tags || []).includes(snapSituationFilter)) pool.push({ book: b, passage: p });
+            });
+          });
+        }
+        const pick = pool[currentSnapQuoteIdx % pool.length];
+        const isPin = (s.pinnedPassages || []).includes(pick.passage.id);
+        const box = document.getElementById('snapQuoteBox');
+        box.innerHTML =
+          '<div class="row-between">' +
+            '<div class="greek-term">Book ' + pick.book.roman + ' · ' + escapeHtml(pick.book.greek) + '</div>' +
+            '<button type="button" class="btn btn-xs ' + (isPin ? 'btn-bronze' : '') + '" id="snapPinBtn">' + (isPin ? '★ Pinned' : '☆ Pin') + '</button>' +
+          '</div>' +
+          '<p class="stoic-quote-text">“' + escapeHtml(pick.passage.text) + '”</p>' +
+          '<div class="muted" style="margin-bottom:6px;">— Marcus Aurelius, ' + escapeHtml(pick.passage.ref) + '</div>' +
+          '<div style="font-size:0.9rem;"><strong>Action nudge:</strong> ' + escapeHtml(pick.passage.nudge) + '</div>';
+        box.querySelector('#snapPinBtn').addEventListener('click', () => {
+          togglePinPassage(pick.passage.id);
+          renderSnapQuote();
+        });
       }
 
       function renderTimeEnergyPicker() {
@@ -3907,6 +4409,19 @@
 
       // Codex study toggle
       document.getElementById('codexStudyAllToggle').addEventListener('change', renderCodex);
+      document.querySelectorAll('#codexSituationChips .filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          codexSituationFilter = btn.dataset.sit;
+          renderCodex();
+        });
+      });
+      document.querySelectorAll('#snapSituationChips .filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          snapSituationFilter = btn.dataset.snapsit;
+          currentSnapQuoteIdx = 0;
+          renderSnapQuote();
+        });
+      });
 
       // Goals controls
       document.getElementById('goalFilterSelect').addEventListener('change', renderGoals);
@@ -3970,7 +4485,9 @@
         const s = getState();
         const id = uid('custom');
         s.customSections.push({ id: id, title: title, items: [] });
-        s.settings.widgets.push({ id: id, label: title, visible: true });
+        const codexIdx = s.settings.widgets.findIndex(w => w.id === 'codex');
+        if (codexIdx >= 0) s.settings.widgets.splice(codexIdx, 0, { id: id, label: title, visible: true });
+        else s.settings.widgets.push({ id: id, label: title, visible: true });
         inp.value = '';
         saveRealState();
         renderSettings();
