@@ -1,0 +1,23 @@
+{
+  "name": "Ta Eis Heauton \u2014 Stoic Daily Planner",
+  "short_name": "Ta Eis Heauton",
+  "description": "Personal Stoic daily planner with time blocks, habits, Rescue My Day, and the 12 Books of Meditations.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#8f2d1e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
