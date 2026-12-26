@@ -938,6 +938,91 @@
       margin-top: 6px;
     }
 
+    /* 2027 RM 200k Plan Styles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 2px 0;
+    }
+
+    .quarter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .quarter-card {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--bronze);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .ref-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .ref-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .ref-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .ref-card li {
+      margin-bottom: 4px;
+    }
+
     /* Calendar Grid */
     .cal-grid {
       display: grid;
@@ -1335,6 +1420,32 @@
       </div>
     </section>
 
+    <!-- 2027 PLAN (RM 200,000) VIEW -->
+    <section id="view-plan2027" class="hidden" aria-label="Autoflow Solutions 2027 Plan to RM 200,000">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Autoflow Solutions · 2027 Plan to RM 200,000</h2>
+            <p class="card-subtitle">Monthly review: first Friday of every month · Weekly scoreboard: every Friday · 2026 baseline: RM 79,007 (7 clients)</p>
+          </div>
+          <div class="row-gap">
+            <button type="button" class="btn btn-sm btn-bronze" id="seedRhythmBlocksBtn">+ Add Weekly Rhythm Blocks</button>
+            <button type="button" class="btn btn-sm btn-primary" id="seed2027GoalBtn">+ Sync to Goals Tab</button>
+          </div>
+        </div>
+
+        <div class="plan-subtabs" id="planSubtabs" role="tablist" aria-label="2027 Plan sections">
+          <button type="button" class="filter-chip" data-plantab="overview" aria-pressed="true">RM 200k &amp; Quarters</button>
+          <button type="button" class="filter-chip" data-plantab="scoreboard" aria-pressed="false">Friday Scoreboard</button>
+          <button type="button" class="filter-chip" data-plantab="january" aria-pressed="false">January Moves</button>
+          <button type="button" class="filter-chip" data-plantab="referrals" aria-pressed="false">Referral Round (10)</button>
+          <button type="button" class="filter-chip" data-plantab="rules" aria-pressed="false">Rules, Offers &amp; Decisions</button>
+        </div>
+
+        <div id="plan2027Body"></div>
+      </div>
+    </section>
+
     <!-- SETTINGS & BACKUP VIEW -->
     <section id="view-settings" class="hidden" aria-label="Settings and Backup">
       <div class="dashboard-grid">
@@ -1459,6 +1570,10 @@
     <button type="button" class="nav-btn" data-nav="goals" aria-current="false">
       <span aria-hidden="true" style="font-size:1.15rem;">🎯</span>
       <span>Goals</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="plan2027" aria-current="false">
+      <span aria-hidden="true" style="font-size:1.15rem;">📈</span>
+      <span>2027 Plan</span>
     </button>
     <button type="button" class="nav-btn" data-nav="settings" aria-current="false">
       <span aria-hidden="true" style="font-size:1.15rem;">⚙️</span>
@@ -1991,6 +2106,54 @@
           .replace(/'/g, '&#39;');
       }
 
+      /* ---- AUTOFLOW SOLUTIONS 2027 PLAN TO RM 200,000 (USER-SUPPLIED) ---- */
+      function createDefaultPlan2027() {
+        return {
+          annualTarget: 200000,
+          baseline2026: 79007,
+          baseline2025: 28861,
+          revenueLines: [
+            { id: 'rl_custom', name: 'Custom Builds & Big Phases', targetCount: 6, targetRM: 120000, actualCount: 0, actualRM: 0, note: 'YCK / RACI / STEM Agro size (~RM 20k avg)' },
+            { id: 'rl_small', name: 'Smaller Projects & Packages', targetCount: 10, targetRM: 40000, actualCount: 0, actualRM: 0, note: 'Websites, RM 3k–6k+ packages, add-ons from RM 2.5k' },
+            { id: 'rl_mrr', name: 'Monthly Fees (Continuity)', targetCount: 12, targetRM: 40000, actualCount: 0, actualRM: 0, note: 'Ramps from 0 to ~12 active by Dec (~RM 3,300/mo avg)' }
+          ],
+          quarters: [
+            { id: 'Q1', label: 'Q1 (Jan–Mar)', target: 35000, prev2026: 12645, actual: 0, focus: 'Collect GEN-001, referral round, audit & guarantee live, monthly-fee rule live, outreach resumed, SEO day-90 review' },
+            { id: 'Q2', label: 'Q2 (Apr–Jun)', target: 45000, prev2026: 12790, actual: 0, focus: 'Second outreach mailbox if replies ≥ 2%, first cold-outreach client, SEO service priced & sold' },
+            { id: 'Q3', label: 'Q3 (Jul–Sep)', target: 55000, prev2026: 37360, actual: 0, focus: 'Talent network as delivery capacity, test paid ads on the best track' },
+            { id: 'Q4', label: 'Q4 (Oct–Dec)', target: 65000, prev2026: 16213, actual: 0, focus: 'Renewals & next phases, price rise for new clients if close rate > 1 in 3' }
+          ],
+          januaryMoves: [
+            { id: 'jm_1', text: '5 Jan: Resume Clinics KL and Fleet EA campaigns (preview, then OK)', done: false },
+            { id: 'jm_2', text: 'Collect Genera GEN-001 (£3,000, due 3 Jan — fill placeholders first)', done: false },
+            { id: 'jm_3', text: 'Collect Face Whisperer (£250)', done: false },
+            { id: 'jm_4', text: 'Collect STEM Agro M3 invoice once M3 is accepted', done: false },
+            { id: 'jm_5', text: 'Referral round: send referral ask to all 10 past clients', done: false },
+            { id: 'jm_6', text: 'Website: add RM 1,000 Automation Audit & package guarantee to pricing page (MY & global)', done: false },
+            { id: 'jm_7', text: 'Proposal template: add monthly fee / care plan line & guarantee', done: false },
+            { id: 'jm_8', text: 'Scoreboard: add weekly tab to income tracker & record 2026/2027 expenses', done: false },
+            { id: 'jm_9', text: 'First case study of the year: ask YCK (Yen) for permission', done: false }
+          ],
+          referrals: [
+            { id: 'ref_1', name: 'YCK (Yen)', year: '2026', work: 'Ads, website, CRM (RM 28,000)', status: 'not-asked', note: '' },
+            { id: 'ref_2', name: 'RACI Kenya (Kashif)', year: '2026', work: 'Car dashboard & landing page (RM 25,783)', status: 'not-asked', note: '' },
+            { id: 'ref_3', name: 'STEM Agro (Shain)', year: '2026', work: 'Build phases (RM 16,285)', status: 'not-asked', note: '' },
+            { id: 'ref_4', name: 'APP Timber', year: '2026', work: 'Website (RM 3,975)', status: 'not-asked', note: '' },
+            { id: 'ref_5', name: 'Genera', year: '2026', work: 'Automation (RM 2,663)', status: 'not-asked', note: '' },
+            { id: 'ref_6', name: 'Mike', year: '2026', work: 'AI handover (RM 1,663)', status: 'not-asked', note: '' },
+            { id: 'ref_7', name: 'Face Whisperer (Adrianne)', year: '2026', work: 'Ongoing work (RM 639)', status: 'not-asked', note: '' },
+            { id: 'ref_8', name: 'Giovanni (Studio Carnevale)', year: '2025', work: 'Accounting automation (referred Posafer)', status: 'not-asked', note: '' },
+            { id: 'ref_9', name: 'Estately', year: '2025', work: '2025 client', status: 'not-asked', note: '' },
+            { id: 'ref_10', name: 'Debbie', year: '2025', work: '2025 client', status: 'not-asked', note: '' }
+          ],
+          scoreboardHistory: [],
+          inputsStillNeeded: {
+            expenses2026Recorded: false,
+            closeRate2026Note: ''
+          }
+        };
+      }
+
       /* ---- DEFAULT EMPTY REAL STATE ---- */
       function createEmptyState() {
         return {
@@ -2006,6 +2169,7 @@
             widgets: [
               { id: 'blocks', label: 'Today’s Time Blocks & Priorities', visible: true },
               { id: 'habits', label: 'Personal Habits & Momentum', visible: true },
+              { id: 'plan2027', label: '2027 Plan: RM 200,000 Pulse', visible: true },
               { id: 'codex', label: 'The 12 Books of Meditations', visible: true }
             ]
           },
@@ -2026,6 +2190,7 @@
           stoicCheckins: {},
           customSections: [],
           disciplinePoints: 0,
+          plan2027: createDefaultPlan2027(),
           updatedAt: ''
         };
       }
@@ -2134,6 +2299,7 @@
       let selectedHomeBook = null; // null = latest unlocked book
       let homePassageIdx = 0;
       let checkinMode = new Date().getHours() >= 17 ? 'evening' : 'morning';
+      let activePlanTab = 'overview';
       let resetTimerInterval = null;
       let resetTimerSeconds = 60;
 
@@ -2159,11 +2325,18 @@
         if (!raw || typeof raw !== 'object') return base;
         return {
           schemaVersion: SCHEMA_VERSION,
-          settings: Object.assign({}, base.settings, raw.settings || {}, {
-            widgets: Array.isArray(raw.settings && raw.settings.widgets) && raw.settings.widgets.length
-              ? raw.settings.widgets
-              : base.settings.widgets
-          }),
+          settings: (() => {
+            const wList = Array.isArray(raw.settings && raw.settings.widgets) && raw.settings.widgets.length
+              ? raw.settings.widgets.slice()
+              : base.settings.widgets.slice();
+            if (!wList.some(w => w.id === 'plan2027')) {
+              const cIdx = wList.findIndex(w => w.id === 'codex');
+              const item = { id: 'plan2027', label: '2027 Plan: RM 200,000 Pulse', visible: true };
+              if (cIdx >= 0) wList.splice(cIdx, 0, item);
+              else wList.push(item);
+            }
+            return Object.assign({}, base.settings, raw.settings || {}, { widgets: wList });
+          })(),
           blocks: Array.isArray(raw.blocks) ? raw.blocks : [],
           unscheduled: Array.isArray(raw.unscheduled) ? raw.unscheduled : [],
           habits: Array.isArray(raw.habits) ? raw.habits : [],
@@ -2175,6 +2348,7 @@
           stoicCheckins: raw.stoicCheckins && typeof raw.stoicCheckins === 'object' ? raw.stoicCheckins : {},
           customSections: Array.isArray(raw.customSections) ? raw.customSections : [],
           disciplinePoints: typeof raw.disciplinePoints === 'number' ? raw.disciplinePoints : 0,
+          plan2027: raw.plan2027 && typeof raw.plan2027 === 'object' ? Object.assign(createDefaultPlan2027(), raw.plan2027) : createDefaultPlan2027(),
           updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : ''
         };
       }
@@ -2607,6 +2781,7 @@
           let el = null;
           if (w.id === 'blocks') el = buildBlocksWidget();
           else if (w.id === 'habits') el = buildHabitsWidget();
+          else if (w.id === 'plan2027') el = buildPlan2027HomeWidget();
           else if (w.id.startsWith('custom_')) {
             const sec = s.customSections.find(c => c.id === w.id);
             if (sec) el = buildCustomSectionWidget(sec);
@@ -3267,6 +3442,338 @@
         card.querySelector('.csec-inp').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addIt(); } });
 
         return card;
+      }
+
+      /* ---- 2027 PLAN HOME WIDGET ---- */
+      function buildPlan2027HomeWidget() {
+        const s = getState();
+        const p = s.plan2027 || createDefaultPlan2027();
+        const totalRM = (p.quarters || []).reduce((acc, q) => acc + (Number(q.actual) || 0), 0);
+        const pct = Math.min(100, Math.round((totalRM / (p.annualTarget || 200000)) * 100));
+        const pendingMoves = (p.januaryMoves || []).filter(m => !m.done);
+        const askedRefs = (p.referrals || []).filter(r => r.status !== 'not-asked').length;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        let html =
+          '<div class="card-header">' +
+            '<div>' +
+              '<h2 class="card-title">2027 Plan · RM ' + totalRM.toLocaleString() + ' / 200,000</h2>' +
+              '<p class="card-subtitle">First 2h daily: Selling &amp; Marketing · Referrals: ' + askedRefs + '/10 asked</p>' +
+            '</div>' +
+            '<div class="row-gap">' +
+              '<button type="button" class="btn btn-xs btn-bronze" id="homeOpenScoreboardBtn">Friday Scoreboard</button>' +
+              '<button type="button" class="btn btn-xs btn-primary" id="homeOpenPlanBtn">Full Plan</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+
+        if (pendingMoves.length === 0) {
+          html += '<div class="empty-state" style="padding:12px;">All January first moves completed! Open <strong>Full Plan</strong> to track Q1–Q4 and your Friday Scoreboard.</div>';
+        } else {
+          html += '<div class="muted" style="font-size:0.8rem;margin-bottom:6px;font-weight:600;">Next January Moves (' + pendingMoves.length + ' remaining):</div>';
+          html += '<div style="display:flex;flex-direction:column;gap:6px;">';
+          pendingMoves.slice(0, 3).forEach(m => {
+            html +=
+              '<div class="task-row">' +
+                '<input type="checkbox" class="task-check home-jm-chk" data-jmid="' + escapeHtml(m.id) + '" aria-label="Complete ' + escapeHtml(m.text) + '" />' +
+                '<div class="task-info"><span class="task-name" style="font-size:0.88rem;">' + escapeHtml(m.text) + '</span></div>' +
+              '</div>';
+          });
+          html += '</div>';
+        }
+
+        card.innerHTML = html;
+        card.querySelector('#homeOpenPlanBtn').addEventListener('click', () => { activePlanTab = 'overview'; switchNav('plan2027'); });
+        card.querySelector('#homeOpenScoreboardBtn').addEventListener('click', () => { activePlanTab = 'scoreboard'; switchNav('plan2027'); });
+        card.querySelectorAll('.home-jm-chk').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const item = p.januaryMoves.find(x => x.id === chk.dataset.jmid);
+            if (!item) return;
+            item.done = chk.checked;
+            awardPoint(item.done ? 1 : -1);
+            renderAll();
+          });
+        });
+        return card;
+      }
+
+      /* ---- 2027 PLAN FULL VIEW ---- */
+      function renderPlan2027() {
+        const s = getState();
+        if (!s.plan2027) s.plan2027 = createDefaultPlan2027();
+        const p = s.plan2027;
+
+        document.querySelectorAll('#planSubtabs .filter-chip').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.plantab === activePlanTab ? 'true' : 'false');
+        });
+
+        const body = document.getElementById('plan2027Body');
+        const totalQActual = (p.quarters || []).reduce((acc, q) => acc + (Number(q.actual) || 0), 0);
+        const totalPct = Math.min(100, Math.round((totalQActual / (p.annualTarget || 200000)) * 100));
+        const mrrLine = (p.revenueLines || []).find(r => r.id === 'rl_mrr') || { actualCount: 0, actualRM: 0 };
+
+        if (activePlanTab === 'overview') {
+          let html =
+            '<div class="kpi-grid">' +
+              '<div class="kpi-box"><div class="kpi-label">2027 Progress</div><div class="kpi-value">RM ' + totalQActual.toLocaleString() + '</div><div class="muted">' + totalPct + '% of RM 200,000 (~RM 16.7k/mo)</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">2026 Baseline</div><div class="kpi-value">RM 79,007</div><div class="muted">7 clients · 89% from top 3</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Active Monthly Fees</div><div class="kpi-value">' + (mrrLine.actualCount || 0) + ' / 12</div><div class="muted">Rule: monthly fee in every proposal</div></div>' +
+              '<div class="kpi-box"><div class="kpi-label">Calls Target</div><div class="kpi-value">1.25 / wk</div><div class="muted">5/mo · 64/yr (1 in 4 → 16 deals)</div></div>' +
+            '</div>' +
+            '<div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:' + totalPct + '%"></div></div>' +
+            '<h3 style="font-family:var(--font-serif);margin:0 0 10px;">Quarterly Targets (Editable Actuals)</h3>' +
+            '<div class="quarter-grid" style="margin-bottom:18px;">';
+
+          p.quarters.forEach(q => {
+            const qPct = Math.min(100, Math.round(((Number(q.actual) || 0) / q.target) * 100));
+            html +=
+              '<div class="quarter-card">' +
+                '<div class="row-between"><strong>' + escapeHtml(q.label) + '</strong><span class="badge badge-flex">' + qPct + '%</span></div>' +
+                '<div style="font-weight:700;color:var(--accent);">Target: RM ' + q.target.toLocaleString() + ' <span class="muted">(2026: RM ' + q.prev2026.toLocaleString() + ')</span></div>' +
+                '<div class="field" style="margin:4px 0;"><label>Actual RM Won / Collected</label><input type="number" class="input q-actual-inp" data-qid="' + q.id + '" value="' + (Number(q.actual) || 0) + '" min="0" step="500" /></div>' +
+                '<div class="muted" style="font-size:0.8rem;">' + escapeHtml(q.focus) + '</div>' +
+              '</div>';
+          });
+          html += '</div>';
+
+          html += '<h3 style="font-family:var(--font-serif);margin:0 0 10px;">Revenue Lines to RM 200,000</h3>';
+          p.revenueLines.forEach(r => {
+            html +=
+              '<div class="habit-row" style="flex-wrap:wrap;">' +
+                '<div style="flex:1;min-width:220px;"><strong>' + escapeHtml(r.name) + '</strong><div class="muted">' + escapeHtml(r.note) + ' · Target: ' + r.targetCount + ' / RM ' + r.targetRM.toLocaleString() + '</div></div>' +
+                '<div class="row-gap">' +
+                  '<label style="font-size:0.8rem;">Count <input type="number" class="input rl-cnt-inp" data-rlid="' + r.id + '" value="' + (r.actualCount || 0) + '" min="0" style="width:74px;min-height:34px;padding:4px 6px;" /></label>' +
+                  '<label style="font-size:0.8rem;">RM <input type="number" class="input rl-rm-inp" data-rlid="' + r.id + '" value="' + (r.actualRM || 0) + '" min="0" step="500" style="width:110px;min-height:34px;padding:4px 6px;" /></label>' +
+                '</div>' +
+              '</div>';
+          });
+
+          body.innerHTML = html;
+          body.querySelectorAll('.q-actual-inp').forEach(inp => {
+            inp.addEventListener('change', () => {
+              const q = p.quarters.find(x => x.id === inp.dataset.qid);
+              if (q) { q.actual = Math.max(0, Number(inp.value) || 0); saveRealState(); renderPlan2027(); }
+            });
+          });
+          body.querySelectorAll('.rl-cnt-inp').forEach(inp => {
+            inp.addEventListener('change', () => {
+              const r = p.revenueLines.find(x => x.id === inp.dataset.rlid);
+              if (r) { r.actualCount = Math.max(0, Number(inp.value) || 0); saveRealState(); renderPlan2027(); }
+            });
+          });
+          body.querySelectorAll('.rl-rm-inp').forEach(inp => {
+            inp.addEventListener('change', () => {
+              const r = p.revenueLines.find(x => x.id === inp.dataset.rlid);
+              if (r) { r.actualRM = Math.max(0, Number(inp.value) || 0); saveRealState(); renderPlan2027(); }
+            });
+          });
+        } else if (activePlanTab === 'scoreboard') {
+          let html =
+            '<p class="muted" style="margin-top:0;">Log every Friday (no campaign sends on Fridays). Saving a weekly scoreboard awards <strong>+2 discipline points</strong> toward the 12 Books of Meditations.</p>' +
+            '<form id="fridayScoreForm" class="time-block" style="margin-bottom:16px;">' +
+              '<div class="form-grid">' +
+                '<div class="field"><label for="sbDate">Friday Date</label><input type="date" id="sbDate" class="input" value="' + todayISO() + '" required /></div>' +
+                '<div class="field"><label for="sbSent">Cold Emails Sent (target: 120/wk)</label><input type="number" id="sbSent" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbReplies">Cold Replies (target: ≥ 2%)</label><input type="number" id="sbReplies" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbCallsRef">Calls Booked — Referral</label><input type="number" id="sbCallsRef" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbCallsCold">Calls Booked — Cold</label><input type="number" id="sbCallsCold" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbCallsWeb">Calls Booked — Website</label><input type="number" id="sbCallsWeb" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbProps">Proposals Sent (target: 2+/mo)</label><input type="number" id="sbProps" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbDeals">Deals Won This Week</label><input type="number" id="sbDeals" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbRmWon">RM Won This Week</label><input type="number" id="sbRmWon" class="input" min="0" step="100" value="0" /></div>' +
+                '<div class="field"><label for="sbMrrCnt">Active Monthly Fees (count)</label><input type="number" id="sbMrrCnt" class="input" min="0" value="0" /></div>' +
+                '<div class="field"><label for="sbMrrRm">Active Monthly Fees (RM/mo)</label><input type="number" id="sbMrrRm" class="input" min="0" step="50" value="0" /></div>' +
+                '<div class="field"><label for="sbTopShare">Biggest Client Share % (target: &lt;40%)</label><input type="number" id="sbTopShare" class="input" min="0" max="100" value="0" /></div>' +
+                '<div class="field"><label for="sbCash">Cash Collected (RM)</label><input type="number" id="sbCash" class="input" min="0" step="100" value="0" /></div>' +
+                '<div class="field"><label for="sbOverdue">Overdue Invoices (target: 0)</label><input type="number" id="sbOverdue" class="input" min="0" value="0" /></div>' +
+              '</div>' +
+              '<div class="row-between" style="margin-top:8px;">' +
+                '<label class="row-gap" style="cursor:pointer;"><input type="checkbox" id="sbExpDone" /> <span>Expenses recorded in tracker this Friday</span></label>' +
+                '<button type="submit" class="btn btn-primary">Log Friday Scoreboard (+2 pts)</button>' +
+              '</div>' +
+            '</form>';
+
+          const hist = p.scoreboardHistory || [];
+          if (hist.length === 0) {
+            html += '<div class="empty-state">No Friday scoreboards logged yet. Submit your first Friday check-in above.</div>';
+          } else {
+            html += '<h3 style="font-family:var(--font-serif);margin:0 0 8px;">Logged Fridays (' + hist.length + ')</h3>';
+            hist.slice().reverse().forEach(entry => {
+              const rate = entry.sent > 0 ? ((entry.replies / entry.sent) * 100).toFixed(1) : '0.0';
+              const totalCalls = (entry.callsRef || 0) + (entry.callsCold || 0) + (entry.callsWeb || 0);
+              const concWarn = entry.topShare >= 40 ? ' <span class="badge badge-warn">Concentration ≥ 40%</span>' : '';
+              const ovWarn = entry.overdue > 0 ? ' <span class="badge badge-warn">' + entry.overdue + ' overdue</span>' : '';
+              html +=
+                '<div class="habit-row" style="flex-wrap:wrap;">' +
+                  '<div>' +
+                    '<strong>' + escapeHtml(entry.date) + '</strong>' + concWarn + ovWarn +
+                    '<div class="muted">Emails: ' + entry.sent + ' (' + rate + '% replies) · Calls: ' + totalCalls + ' (R:' + entry.callsRef + ' C:' + entry.callsCold + ' W:' + entry.callsWeb + ') · Proposals: ' + entry.proposals + ' · Won: ' + entry.deals + ' (RM ' + Number(entry.rmWon || 0).toLocaleString() + ') · MRR: ' + entry.mrrCount + ' (RM ' + Number(entry.mrrRm || 0).toLocaleString() + '/mo) · Expenses: ' + (entry.expensesDone ? '✓' : '—') + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn-xs btn-danger del-sb-btn" data-sbid="' + escapeHtml(entry.id) + '">✕</button>' +
+                '</div>';
+            });
+          }
+
+          body.innerHTML = html;
+          body.querySelector('#fridayScoreForm').addEventListener('submit', e => {
+            e.preventDefault();
+            p.scoreboardHistory = p.scoreboardHistory || [];
+            p.scoreboardHistory.push({
+              id: uid('sb'),
+              date: document.getElementById('sbDate').value,
+              sent: Number(document.getElementById('sbSent').value || 0),
+              replies: Number(document.getElementById('sbReplies').value || 0),
+              callsRef: Number(document.getElementById('sbCallsRef').value || 0),
+              callsCold: Number(document.getElementById('sbCallsCold').value || 0),
+              callsWeb: Number(document.getElementById('sbCallsWeb').value || 0),
+              proposals: Number(document.getElementById('sbProps').value || 0),
+              deals: Number(document.getElementById('sbDeals').value || 0),
+              rmWon: Number(document.getElementById('sbRmWon').value || 0),
+              mrrCount: Number(document.getElementById('sbMrrCnt').value || 0),
+              mrrRm: Number(document.getElementById('sbMrrRm').value || 0),
+              topShare: Number(document.getElementById('sbTopShare').value || 0),
+              cash: Number(document.getElementById('sbCash').value || 0),
+              overdue: Number(document.getElementById('sbOverdue').value || 0),
+              expensesDone: document.getElementById('sbExpDone').checked
+            });
+            awardPoint(2);
+            renderAll();
+            showToast('Friday Scoreboard logged (+2 discipline points)!');
+          });
+          body.querySelectorAll('.del-sb-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              p.scoreboardHistory = p.scoreboardHistory.filter(x => x.id !== btn.dataset.sbid);
+              saveRealState();
+              renderPlan2027();
+            });
+          });
+        } else if (activePlanTab === 'january') {
+          let html = '<p class="muted" style="margin-top:0;">Tick off your January first moves or send any item straight into Today’s Time Blocks.</p>';
+          p.januaryMoves.forEach(m => {
+            html +=
+              '<div class="habit-row">' +
+                '<div class="habit-left">' +
+                  '<input type="checkbox" class="task-check jm-chk" data-jmid="' + escapeHtml(m.id) + '" ' + (m.done ? 'checked' : '') + ' />' +
+                  '<span class="' + (m.done ? 'block-done-text' : '') + '" style="font-weight:500;">' + escapeHtml(m.text) + '</span>' +
+                '</div>' +
+                '<button type="button" class="btn btn-xs btn-bronze jm-sched" data-jmid="' + escapeHtml(m.id) + '">+ Today</button>' +
+              '</div>';
+          });
+          html +=
+            '<div class="inline-add" style="margin-top:10px;">' +
+              '<input type="text" id="newJmInput" class="input" placeholder="Add another Q1 / January move..." />' +
+              '<button type="button" class="btn btn-sm btn-primary" id="addJmBtn">Add</button>' +
+            '</div>';
+          body.innerHTML = html;
+
+          body.querySelectorAll('.jm-chk').forEach(chk => {
+            chk.addEventListener('change', () => {
+              const m = p.januaryMoves.find(x => x.id === chk.dataset.jmid);
+              if (m) { m.done = chk.checked; awardPoint(m.done ? 1 : -1); renderAll(); }
+            });
+          });
+          body.querySelectorAll('.jm-sched').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const m = p.januaryMoves.find(x => x.id === btn.dataset.jmid);
+              if (!m) return;
+              s.blocks.push({
+                id: uid('b'), date: todayISO(), title: m.text, start: '09:00', end: '10:00',
+                type: 'flexible', priority: 'high', category: '2027 Plan', buffer: 10,
+                allDay: false, recur: 'none', done: false, tasks: []
+              });
+              saveRealState();
+              renderAll();
+              showToast('Scheduled into Today’s Time Blocks.');
+            });
+          });
+          body.querySelector('#addJmBtn').addEventListener('click', () => {
+            const val = body.querySelector('#newJmInput').value.trim();
+            if (!val) return;
+            p.januaryMoves.push({ id: uid('jm'), text: val, done: false });
+            saveRealState();
+            renderPlan2027();
+          });
+        } else if (activePlanTab === 'referrals') {
+          const scriptText = 'Who else do you know who’s dealing with [problem]? I have room for one more project this month.';
+          let html =
+            '<div class="stoic-quote-box" style="margin-bottom:14px;">' +
+              '<div class="row-between">' +
+                '<strong>Referral Script (10% setup fee paid once after referred client pays)</strong>' +
+                '<button type="button" class="btn btn-xs btn-bronze" id="copyRefScriptBtn">Copy Script</button>' +
+              '</div>' +
+              '<p style="margin:6px 0 0;font-style:italic;">“' + escapeHtml(scriptText) + '”</p>' +
+            '</div>';
+
+          p.referrals.forEach(r => {
+            html +=
+              '<div class="habit-row" style="flex-wrap:wrap;">' +
+                '<div style="flex:1;min-width:200px;"><strong>' + escapeHtml(r.name) + '</strong> <span class="badge" style="background:var(--bg-subtle);">' + escapeHtml(r.year) + '</span><div class="muted">' + escapeHtml(r.work) + '</div></div>' +
+                '<div class="row-gap">' +
+                  '<select class="select ref-status-sel" data-rid="' + escapeHtml(r.id) + '" style="width:auto;min-height:36px;">' +
+                    '<option value="not-asked" ' + (r.status === 'not-asked' ? 'selected' : '') + '>Not asked</option>' +
+                    '<option value="asked" ' + (r.status === 'asked' ? 'selected' : '') + '>Asked</option>' +
+                    '<option value="intro" ' + (r.status === 'intro' ? 'selected' : '') + '>Intro made</option>' +
+                    '<option value="won" ' + (r.status === 'won' ? 'selected' : '') + '>Deal won</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>';
+          });
+          body.innerHTML = html;
+
+          body.querySelector('#copyRefScriptBtn').addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(scriptText).then(() => showToast('Referral script copied!')).catch(() => {});
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = scriptText; document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); showToast('Referral script copied!'); } catch (_) {}
+              ta.remove();
+            }
+          });
+          body.querySelectorAll('.ref-status-sel').forEach(sel => {
+            sel.addEventListener('change', () => {
+              const r = p.referrals.find(x => x.id === sel.dataset.rid);
+              if (!r) return;
+              const wasUnasked = r.status === 'not-asked';
+              r.status = sel.value;
+              if (wasUnasked && r.status !== 'not-asked') awardPoint(1);
+              else saveRealState();
+              renderAll();
+            });
+          });
+        } else {
+          // Rules, Offers & Locked Decisions Reference
+          body.innerHTML =
+            '<div class="ref-grid">' +
+              '<div class="ref-card"><h4>5 Locked Decisions (2026-12-26)</h4><ul>' +
+                '<li><strong>Monthly fee in every proposal from 1 Jan:</strong> Packages use published fee; custom builds &amp; next phases include a care plan.</li>' +
+                '<li><strong>Paid Automation Audit:</strong> RM 1,000, credited in full against the build.</li>' +
+                '<li><strong>Second sending mailbox in Q2:</strong> Yes, if reply rate stays ≥ 2%.</li>' +
+                '<li><strong>Package Guarantee:</strong> “If it’s not live by the date we agree in writing, we keep working at no extra cost until it is, and your first month’s fee is on us.”</li>' +
+                '<li><strong>Referral Fee:</strong> 10% of setup fee, paid once after referred client pays.</li>' +
+              '</ul></div>' +
+              '<div class="ref-card"><h4>Money Model &amp; Cash Rules</h4><ul>' +
+                '<li><strong>Free Entry:</strong> 30-min call, 4 free kits, ROI calculator, /seo-report.</li>' +
+                '<li><strong>Paid Entry:</strong> Automation Audit — RM 1,000 (credited to build).</li>' +
+                '<li><strong>Core Packages:</strong> WhatsApp RM 3,000 + RM 300/mo · MyInvois RM 5,400 + RM 540/mo · Clinic OS RM 6,000+ + RM 600/mo · Add-ons from RM 2,500.</li>' +
+                '<li><strong>Cash Rules:</strong> Never discount (trade scope instead). Deposit before work starts. 14-day terms. No new work while invoice overdue.</li>' +
+              '</ul></div>' +
+              '<div class="ref-card"><h4>Proof-First Outreach Tracks</h4><ul>' +
+                '<li><strong>Clinics (KL, multi-branch):</strong> Proof: YCK (4 branches, 40% no-show cut). Offer: Clinic no-show kit → call.</li>' +
+                '<li><strong>Car Hire (Tanzania, Uganda; never Kenya):</strong> Proof: RACI Kenya (anonymised). Offer: After-hours one-pager → call.</li>' +
+                '<li><strong>Accounting &amp; Back Office:</strong> Proof: Studio Giovanni Carnevale (60% fewer manual tasks, 35% fewer errors). Offer: MyInvois kit / AP SOP.</li>' +
+                '<li><strong>SME Websites:</strong> Proof: APP Timber, YCK. Offer: /seo-report → call.</li>' +
+                '<li><strong>SaaS Founders:</strong> Parked until Genera numbers improve. Paid ads: not before Q3.</li>' +
+              '</ul></div>' +
+              '<div class="ref-card"><h4>Andrea’s Weekly Rhythm</h4><ul>' +
+                '<li><strong>First 2 hours every working day:</strong> Selling &amp; marketing (outreach replies, calls, referral asks, 1 piece of content). Delivery comes after.</li>' +
+                '<li><strong>Delivery:</strong> Through the AIOS fleet (review &amp; approve; build only what nobody else can).</li>' +
+                '<li><strong>System / AIOS work:</strong> One half-day/week max, only when it frees selling hours.</li>' +
+                '<li><strong>Friday (no campaign sends):</strong> Scoreboard, invoices &amp; collections, expenses into tracker, plan next week.</li>' +
+              '</ul></div>' +
+            '</div>';
+        }
       }
 
       /* ---- CALENDAR VIEWS (DAY / WEEK / MONTH) ---- */
@@ -4183,7 +4690,7 @@
       /* ---- NAVIGATION ---- */
       function switchNav(target) {
         activeNav = target;
-        ['home', 'calendar', 'codex', 'goals', 'settings'].forEach(v => {
+        ['home', 'calendar', 'codex', 'goals', 'plan2027', 'settings'].forEach(v => {
           document.getElementById('view-' + v).classList.toggle('hidden', v !== target);
         });
         document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -4193,6 +4700,7 @@
         else if (target === 'calendar') renderCalendar();
         else if (target === 'codex') renderCodex();
         else if (target === 'goals') renderGoals();
+        else if (target === 'plan2027') renderPlan2027();
         else if (target === 'settings') renderSettings();
       }
 
@@ -4203,6 +4711,7 @@
         else if (activeNav === 'calendar') renderCalendar();
         else if (activeNav === 'codex') renderCodex();
         else if (activeNav === 'goals') renderGoals();
+        else if (activeNav === 'plan2027') renderPlan2027();
         else if (activeNav === 'settings') renderSettings();
       }
 
@@ -4618,6 +5127,85 @@
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
+
+      // 2027 Plan subtabs & Seed-into-Planner actions
+      document.querySelectorAll('#planSubtabs .filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePlanTab = btn.dataset.plantab;
+          renderPlan2027();
+        });
+      });
+
+      document.getElementById('seedRhythmBlocksBtn').addEventListener('click', () => {
+        const s = getState();
+        const today = todayISO();
+        let added = 0;
+        if (!s.blocks.some(b => b.title.includes('First 2 Hours: Selling & Marketing'))) {
+          s.blocks.push({
+            id: uid('b'), date: today, title: 'First 2 Hours: Selling & Marketing',
+            start: '09:00', end: '11:00', type: 'fixed', priority: 'high',
+            category: 'Growth', buffer: 10, allDay: false, recur: 'weekdays', done: false,
+            tasks: [
+              { id: uid('t'), title: 'Outreach replies & follow-ups', done: false, priority: 'high', estMins: 30 },
+              { id: uid('t'), title: 'Discovery calls / referral asks', done: false, priority: 'high', estMins: 45 },
+              { id: uid('t'), title: 'One piece of content (LinkedIn / IG / case study)', done: false, priority: 'medium', estMins: 30 }
+            ]
+          });
+          added++;
+        }
+        if (!s.blocks.some(b => b.title.includes('Friday Scoreboard, Invoices & Expenses'))) {
+          // Find next Friday
+          const d = new Date();
+          const diff = (5 - d.getDay() + 7) % 7;
+          const friIso = addDaysISO(today, diff);
+          s.blocks.push({
+            id: uid('b'), date: friIso, title: 'Friday Scoreboard, Invoices & Expenses',
+            start: '14:00', end: '15:30', type: 'fixed', priority: 'high',
+            category: 'Ops', buffer: 10, allDay: false, recur: 'weekly', done: false,
+            tasks: [
+              { id: uid('t'), title: 'Log weekly Friday Scoreboard (8 metrics)', done: false, priority: 'high', estMins: 20 },
+              { id: uid('t'), title: 'Send invoices & chase overdue collections', done: false, priority: 'high', estMins: 25 },
+              { id: uid('t'), title: 'Record weekly expenses in tracker', done: false, priority: 'medium', estMins: 15 },
+              { id: uid('t'), title: 'Plan next week (no Friday campaign sends)', done: false, priority: 'medium', estMins: 20 }
+            ]
+          });
+          added++;
+        }
+        saveRealState();
+        renderAll();
+        showToast(added > 0 ? 'Added ' + added + ' recurring weekly rhythm blocks!' : 'Weekly rhythm blocks are already in your schedule.');
+      });
+
+      document.getElementById('seed2027GoalBtn').addEventListener('click', () => {
+        const s = getState();
+        if (s.goals.some(g => g.title.includes('RM 200,000'))) {
+          showToast('2027 RM 200,000 goal is already in your Goals tab.');
+          return;
+        }
+        s.goals.push({
+          id: uid('g'),
+          title: 'Autoflow Solutions: Reach RM 200,000 in 2027',
+          reason: '2.5x growth from RM 79,007, cut client concentration below 40%, build ~12 recurring monthly fees',
+          targetDate: '2027-12-31',
+          metric: 'RM 200,000 (16 deals + 12 monthly fees)',
+          status: 'active',
+          effortCount: 0,
+          milestones: [
+            { id: uid('m'), title: 'Q1: RM 35,000 · GEN-001 collected, referral round & audit/guarantee live', done: false },
+            { id: uid('m'), title: 'Q2: RM 45,000 · 2nd outreach mailbox (if replies ≥ 2%) & first cold client', done: false },
+            { id: uid('m'), title: 'Q3: RM 55,000 · Talent network delivery & paid ads test on best track', done: false },
+            { id: uid('m'), title: 'Q4: RM 65,000 · Renewals, next phases & ~12 active monthly fees', done: false }
+          ],
+          actions: [
+            { id: uid('ga'), title: 'Complete First 2 Hours Selling & Marketing block', mins: 120, energy: 'high', doneCount: 0 },
+            { id: uid('ga'), title: 'Send 1 referral ask to a past client', mins: 10, energy: 'low', doneCount: 0 },
+            { id: uid('ga'), title: 'Log Friday Scoreboard & weekly expenses', mins: 25, energy: 'medium', doneCount: 0 }
+          ]
+        });
+        saveRealState();
+        renderAll();
+        showToast('Added 2027 RM 200,000 goal & Q1–Q4 milestones to Goals tab!');
+      });
 
       /* ---- INIT ---- */
       renderAll();
